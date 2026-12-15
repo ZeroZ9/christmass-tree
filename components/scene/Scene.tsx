@@ -8,15 +8,17 @@ import ToyTrain from "./ToyTrain";
 import Snow from "./Snow";
 import Ground from "./Ground";
 import Gifts from "./Gifts";
+import Fireworks from "./Fireworks";
 
 type SceneProps = {
   trainRunning: boolean;
   snowing: boolean;
+  fireworkCount: number;
 };
 
 const NIGHT = "#0b1530";
 
-export default function Scene({ trainRunning, snowing }: SceneProps) {
+export default function Scene({ trainRunning, snowing, fireworkCount }: SceneProps) {
   return (
     <Canvas
       shadows
@@ -50,6 +52,7 @@ export default function Scene({ trainRunning, snowing }: SceneProps) {
       <Gifts />
       <ToyTrain running={trainRunning} />
       <Snow active={snowing} />
+      <Fireworks launchCount={fireworkCount} />
 
       <OrbitControls
         target={[0, 2.2, 0]}

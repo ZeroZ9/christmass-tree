@@ -55,7 +55,8 @@ body {
   flex-wrap: wrap;
 }
 
-.controls button {
+.controls button,
+.firework-button {
   pointer-events: auto;
   font: inherit;
   font-size: 14px;
@@ -69,8 +70,24 @@ body {
   transition: background 0.2s;
 }
 
-.controls button:hover {
+.controls button:hover,
+.firework-button:hover {
   background: rgba(255, 255, 255, 0.18);
+}
+
+.firework-button {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* On narrow screens the left-hand controls fill the bottom row, so lift the button above them */
+@media (max-width: 720px) {
+  .firework-button {
+    bottom: 120px;
+  }
 }
 
 .hint {

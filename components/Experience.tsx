@@ -12,11 +12,12 @@ const Scene = dynamic(() => import("./scene/Scene"), {
 export default function Experience() {
   const [trainRunning, setTrainRunning] = useState(true);
   const [snowing, setSnowing] = useState(true);
+  const [fireworkCount, setFireworkCount] = useState(0);
 
   return (
     <main>
       <div className="stage">
-        <Scene trainRunning={trainRunning} snowing={snowing} />
+        <Scene trainRunning={trainRunning} snowing={snowing} fireworkCount={fireworkCount} />
       </div>
 
       <div className="overlay">
@@ -35,6 +36,10 @@ export default function Experience() {
           <span className="hint">Kéo để xoay, cuộn để phóng to</span>
         </footer>
       </div>
+
+      <button className="firework-button" onClick={() => setFireworkCount((n) => n + 1)}>
+        Bấm để bất ngờ
+      </button>
     </main>
   );
 }
