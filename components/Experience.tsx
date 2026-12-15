@@ -6,7 +6,7 @@ import { useState } from "react";
 // Three.js needs the browser, so the 3D scene is only rendered on the client.
 const Scene = dynamic(() => import("./scene/Scene"), {
   ssr: false,
-  loading: () => <div className="loading">Hanging the ornaments…</div>,
+  loading: () => <div className="loading">Đang treo đồ trang trí…</div>,
 });
 
 export default function Experience() {
@@ -21,18 +21,18 @@ export default function Experience() {
 
       <div className="overlay">
         <header>
-          <h1 className="title">Merry Christmas</h1>
-          <p className="subtitle">a little toy train, a lot of snow</p>
+          <h1 className="title">Merry Christmas, bảo bối à ^^</h1>
+          <p className="subtitle">ngắm đi cưng</p>
         </header>
 
         <footer className="controls">
           <button onClick={() => setTrainRunning((v) => !v)}>
-            {trainRunning ? "Stop the train" : "Start the train"}
+            {trainRunning ? "Dừng tàu" : "Chạy tàu"}
           </button>
           <button onClick={() => setSnowing((v) => !v)}>
-            {snowing ? "Stop the snow" : "Let it snow"}
+            {snowing ? "Ngừng tuyết" : "Cho tuyết rơi"}
           </button>
-          <span className="hint">Drag to look around, scroll to zoom</span>
+          <span className="hint">Kéo để xoay, cuộn để phóng to</span>
         </footer>
       </div>
     </main>
