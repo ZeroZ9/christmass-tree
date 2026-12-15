@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "hí hí hí giáng sinh vui vẻ bảo bối à ^^",
-  description: "đèo mẹ phải làm code",
+  description: "ahihihi",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

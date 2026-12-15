@@ -22,7 +22,7 @@ export default function Experience() {
       <div className="overlay">
         <header>
           <h1 className="title">Merry Christmas, bảo bối à ^^</h1>
-          <p className="subtitle">ngắm đi cưng</p>
+          <p className="subtitle">Đẹp hem cục dàng ? :3</p>
         </header>
 
         <footer className="controls">
