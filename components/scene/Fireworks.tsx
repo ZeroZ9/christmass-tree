@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { playBoom, playWhistle } from "./fireworkSound";
 
 // Particle pool shared by rocket trails and bursts.
 const MAX = 6000;
@@ -91,18 +92,22 @@ export default function Fireworks({ launchCount }: { launchCount: number }) {
     const angle = Math.random() * Math.PI * 2;
     const radius = 2.5 + Math.random() * 3;
     const pick = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+    const speed = 9 + Math.random() * 2;
+    const burstY = 6.5 + Math.random() * 2.5;
     rockets.current.push({
       pos: new THREE.Vector3(Math.cos(angle) * radius, 0.2, Math.sin(angle) * radius),
-      vel: new THREE.Vector3((Math.random() - 0.5) * 0.8, 9 + Math.random() * 2, (Math.random() - 0.5) * 0.8),
-      burstY: 6.5 + Math.random() * 2.5,
+      vel: new THREE.Vector3((Math.random() - 0.5) * 0.8, speed, (Math.random() - 0.5) * 0.8),
+      burstY,
       palette: pick.map((c) => new THREE.Color(c)),
     });
+    playWhistle(burstY / speed);
   };
 
   const burst = (r: Rocket) => {
     const dir = new THREE.Vector3();
     const vel = new THREE.Vector3();
     const speed = 3.5 + Math.random() * 1.5;
+    playBoom();
     for (let i = 0; i < SPARKS_PER_BURST; i++) {
       // even-ish spread over a sphere
       dir.set(Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1);
